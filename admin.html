@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self' https://api.github.com; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WAMAA Admin | Handbags</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="css/admin.css">
+  <script defer src="js/admin.js"></script>
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <a href="index.html" class="admin-brand" title="View Live Storefront">
+        <img src="assets/logo.png" alt="WAMAA">
+        <span class="admin-badge">Admin</span>
+      </a>
+      <div class="admin-header-actions">
+        <button type="button" id="connectBtn" class="btn-soft">GitHub Connected</button>
+        <a href="index.html" class="btn-soft" target="_blank" rel="noopener">View Storefront</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div id="statusBanner" class="status-banner" role="status" hidden></div>
+
+    <!-- VIEW 1: HANDBAGS MAIN LIST -->
+    <section id="listView" class="admin-section">
+      <div class="section-head">
+        <div>
+          <h1>Handbags</h1>
+          <p class="subtitle">Manage your WAMAA bag catalog, prices, colours, and images.</p>
+        </div>
+        <span id="bagCount" class="count-pill">0 bags</span>
+      </div>
+
+      <div id="bagList" class="bag-list"></div>
+
+      <div class="list-footer">
+        <button type="button" id="addBagBtn" class="btn-primary add-bag-btn">+ Add New Bag</button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: INDIVIDUAL BAG EDIT / ADD PAGE -->
+    <section id="editView" class="admin-section" hidden>
+      <div class="edit-topbar">
+        <button type="button" id="backToListBtn" class="btn-soft">&larr; Back to Handbags</button>
+        <span id="editBagLabel" class="bag-label-pill">New Bag</span>
+      </div>
+
+      <form id="bagForm" class="bag-form" novalidate>
+        <!-- 1. Basic Information -->
+        <div class="form-card">
+          <h2>1. Basic Information</h2>
+          <div class="grid-2">
+            <label class="field-group">
+              <span>Bag Name *</span>
+              <input type="text" id="fieldName" required placeholder="e.g. Croc Classic Tote">
+            </label>
+            <label class="field-group">
+              <span>Product ID *</span>
+              <input type="text" id="fieldId" required pattern="[a-z0-9-]+" placeholder="e.g. croc-classic">
+              <small>Lowercase letters, numbers, and hyphens only.</small>
+            </label>
+          </div>
+          <div class="grid-2">
+            <label class="field-group">
+              <span>Category</span>
+              <input type="text" id="fieldCategory" placeholder="e.g. Tote, Shoulder Bag, Mini Bag">
+            </label>
+            <label class="field-group">
+              <span>Homepage Rail Scale</span>
+              <input type="number" id="fieldScale" step="0.01" min="0.5" max="2" value="1">
+            </label>
+          </div>
+          <label class="toggle-row">
+            <input type="checkbox" id="fieldAvailable" checked>
+            <span>Available for purchase (uncheck to mark Sold Out)</span>
+          </label>
+        </div>
+
+        <!-- 2. Pricing -->
+        <div class="form-card">
+          <h2>2. Pricing</h2>
+          <div class="grid-2">
+            <label class="field-group">
+              <span>Regular Price (BDT) *</span>
+              <input type="number" id="fieldPrice" required min="1" placeholder="1050">
+            </label>
+            <label class="field-group">
+              <span>Offer Price (BDT) *</span>
+              <input type="number" id="fieldOffer" required min="1" placeholder="750">
+            </label>
+          </div>
+        </div>
+
+        <!-- 3. Product Details -->
+        <div class="form-card">
+          <h2>3. Product Details</h2>
+          <label class="field-group">
+            <span>Available Colours / Variations</span>
+            <input type="text" id="fieldColors" placeholder="e.g. Black, Brown, Cream (comma-separated, leave blank if none)">
+          </label>
+          <label class="field-group">
+            <span>Description *</span>
+            <textarea id="fieldDescription" rows="3" required placeholder="Short, clear description of the handbag..."></textarea>
+          </label>
+          <label class="field-group">
+            <span>Key Features (one per line)</span>
+            <textarea id="fieldFeatures" rows="3" placeholder="Croc-embossed finish&#10;Spacious inner pocket&#10;Sturdy top handles"></textarea>
+          </label>
+        </div>
+
+        <!-- 4. Product Images -->
+        <div class="form-card">
+          <h2>4. Product Images</h2>
+
+          <div class="image-subsection">
+            <h3>Display / Hanging Image (Homepage Rail) *</h3>
+            <p class="help-text">Upload the transparent PNG (or WebP) image used to show the hanging bag on the homepage.</p>
+            <div class="primary-image-box">
+              <div class="preview-frame" id="primaryPreviewBox">
+                <img id="primaryPreviewImg" alt="Display image preview" hidden>
+                <span id="primaryPlaceholder" class="placeholder-text">No image selected</span>
+              </div>
+              <div class="image-actions">
+                <label class="btn-soft file-btn">
+                  <span id="primaryUploadLabel">Upload Display Image</span>
+                  <input type="file" id="primaryImageInput" accept="image/png,image/webp,image/jpeg" hidden>
+                </label>
+                <button type="button" id="removePrimaryBtn" class="btn-soft danger-text" hidden>Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="image-subsection">
+            <div class="gallery-head">
+              <div>
+                <h3>Product Gallery (4–5 Additional Images)</h3>
+                <p class="help-text">Upload 4–5 additional product images shown in the product details popup.</p>
+              </div>
+              <label class="btn-soft file-btn">
+                + Upload Gallery Images
+                <input type="file" id="galleryImagesInput" accept="image/png,image/webp,image/jpeg" multiple hidden>
+              </label>
+            </div>
+            <div id="galleryList" class="gallery-grid"></div>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" id="cancelEditBtn" class="btn-soft">Cancel</button>
+          <button type="submit" id="saveBagBtn" class="btn-primary">Save Bag</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- GitHub Token Modal -->
+  <dialog id="tokenDialog" class="token-dialog">
+    <form id="tokenForm" class="token-card" method="dialog">
+      <h2>Connect GitHub to Save Changes</h2>
+      <p class="help-text">Enter a GitHub Personal Access Token with write access to <strong>wamaaofficial-wo/wamaa-storefront</strong> (stored only in your browser).</p>
+      <label class="field-group">
+        <span>GitHub Token</span>
+        <input type="password" id="tokenInput" placeholder="github_pat_..." required>
+      </label>
+      <div class="token-actions">
+        <button type="button" id="clearTokenBtn" class="btn-soft danger-text">Disconnect</button>
+        <button type="button" id="closeTokenBtn" class="btn-soft">Cancel</button>
+        <button type="submit" class="btn-primary">Connect</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
