@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WAMAA | Website Preview</title>
+  <meta name="description" content="Shop elegant WAMAA handbags at special offer prices.">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Data first, shared logic next, page modules last. Keep this order. -->
+  <script defer src="js/settings.js"></script>
+  <script defer src="js/products.js"></script>
+  <script defer src="js/cart.js"></script>
+  <script defer src="js/icons.js"></script>
+  <script defer src="js/product-dialog.js"></script>
+  <script defer src="js/collection.js"></script>
+  <script defer src="js/checkout.js"></script>
+  <script defer src="js/invoice.js"></script>
+  <script defer src="js/orders.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+<body>
+  <!-- HEADER: change branding image in assets/logo.png. -->
+  <header class="site-header">
+    <a href="#home" class="brand" aria-label="WAMAA home"><img src="assets/logo.png" alt="WAMAA"></a>
+    <nav>
+      <span class="wish-count" aria-label="Wishlist count"><span data-icon="heart"></span><span id="wishCount">0</span></span>
+      <a class="btn-main cart-link" href="#checkout"><span data-icon="bag"></span> Cart (<span id="cartCount">0</span>)</a>
+    </nav>
+  </header>
+
+  <!-- HOME: edit the heading, subtitle and footer here. Product cards are generated from products.js. -->
+  <main id="home">
+    <section class="intro">
+      <h1>The Collection</h1>
+      <p><span class="desktop-guide">Drag a bag to swing it. Click to view details.</span><span class="mobile-guide">Swipe to browse. Tap a bag for details.</span></p>
+    </section>
+    <section class="collection" aria-label="Bag collection">
+      <div class="rail-stage">
+        <svg class="gold-rail" id="rail" aria-hidden="true">
+          <defs>
+            <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#f6e0a5"/><stop offset=".42" stop-color="#b38a43"/>
+              <stop offset=".7" stop-color="#e9cf83"/><stop offset="1" stop-color="#98703a"/>
+            </linearGradient>
+          </defs>
+          <path id="railShadow"/><path id="railGold"/><path id="railGlint"/>
+        </svg>
+        <div class="rail-window" id="railWindow" tabindex="0" aria-label="Scrollable handbag collection">
+          <div class="rail-track" id="railTrack"></div>
+        </div>
+      </div>
+      <div class="rail-controls">
+        <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+        <div class="arrows">
+          <button type="button" id="prev" aria-label="Scroll collection left" data-icon="left"></button>
+          <p id="railHint">Drag a bag to swing it · Click to view</p>
+          <button type="button" id="next" aria-label="Scroll collection right" data-icon="right"></button>
+        </div>
+        <span id="railIndex" class="rail-index">01 / 08</span>
+      </div>
+    </section>
+    <footer>© WAMAA</footer>
+  </main>
+
+  <!-- CHECKOUT: edit labels here; delivery fees and payment names live in settings.js. -->
+  <main id="checkout" class="checkout" hidden>
+    <h1>Checkout</h1>
+    <section class="card-box">
+      <h2>Your bags</h2>
+      <a class="add-more-bags" href="#home">＋ Add More Bags</a>
+      <div id="cartLines"></div>
+    </section>
+    <form id="orderForm" method="post" novalidate>
+      <section class="card-box details">
+        <h2>Your Information</h2>
+        <input class="field" id="fullName" name="Full name" placeholder="Full name" autocomplete="name" aria-label="Full name" aria-describedby="fullNameError" required maxlength="150">
+        <p class="field-error" id="fullNameError" hidden></p>
+        <input class="field" id="phone" name="Mobile number" placeholder="Mobile number (01XXXXXXXXX)" type="tel" inputmode="numeric" autocomplete="tel" aria-label="Mobile number" aria-describedby="phoneError" required pattern="01[0-9]{9}">
+        <p class="field-error" id="phoneError" hidden></p>
+        <textarea class="field" id="address" name="Delivery address" rows="2" placeholder="Complete delivery address" autocomplete="street-address" aria-label="Complete delivery address" aria-describedby="addressError" required maxlength="1000"></textarea>
+        <p class="field-error" id="addressError" hidden></p>
+        <div class="two">
+          <button type="button" class="choice selected" data-area="dhaka">Inside Dhaka</button>
+          <button type="button" class="choice" data-area="outside">Outside Dhaka</button>
+        </div>
+        <div class="birthday-group" role="group" aria-labelledby="birthdayLabel" aria-describedby="birthdayHelp">
+          <p id="birthdayLabel" class="field-label">Birthday (Optional)</p>
+          <div class="two">
+            <select class="field" id="birthMonth" name="Birth month" aria-label="Birth month"></select>
+            <select class="field" id="birthDay" name="Birth day" aria-label="Birth day"></select>
+          </div>
+          <p id="birthdayHelp" class="demo-note">Share your day and month if you would like birthday wishes or special offers. No year needed.</p>
+        </div>
+        <textarea class="field" id="additionalNotes" name="Additional notes" rows="2" placeholder="Additional notes (optional)" aria-label="Additional notes" maxlength="1000"></textarea>
+      </section>
+      <section class="card-box details">
+        <h2>Payment</h2>
+        <label class="choice selected"><input type="radio" name="pay" value="cod" checked><span>Cash on Delivery</span></label>
+        <label class="choice"><input type="radio" name="pay" value="direct"><span>Direct Payment</span></label>
+        <div id="directPanel" class="direct-panel" hidden>
+          <p id="saving"></p>
+          <p class="demo-note" id="directNote"></p>
+          <button type="button" id="payNow" class="btn-main full"></button>
+        </div>
+      </section>
+      <section class="card-box summary">
+        <h2>Order summary</h2>
+        <div><span>Subtotal</span><span id="subtotal"></span></div>
+        <div><span>Discount</span><span id="discount"></span></div>
+        <div><span>Delivery</span><span id="delivery"></span></div>
+        <div class="total"><span>Total</span><span id="total"></span></div>
+      </section>
+      <p class="demo-note preview-note">Confirming sends your order details to WAMAA. No payment is collected here.</p>
+      <p id="error" role="alert" hidden></p>
+      <button id="confirmOrder" class="btn-main full confirm" type="submit" disabled>Confirm Order</button>
+    </form>
+  </main>
+
+  
+  
+<main id="done" class="done" hidden>
+    <section class="confirmation-card" aria-labelledby="confirmationTitle">
+      <span data-icon="check" class="done-icon"></span>
+      <h1 id="confirmationTitle" tabindex="-1">Order Confirmed</h1>
+      <p id="confirmationLead">Your order has been submitted. Your invoice is available below.</p>
+      <p class="confirmation-reference">Order ID <strong id="orderReference"></strong></p>
+      <div class="confirmation-actions">
+        <button type="button" id="retryOrder" class="btn-main full" hidden>Retry</button>
+        <a id="downloadInvoice" class="btn-main full" role="link" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener">Download Your Invoice</a>
+        <a href="#home" class="btn-soft full">Back to Shop</a>
+      </div>
+      <p id="invoiceStatus" class="invoice-status" role="status" hidden></p>
+      <p id="orderEmailStatus" class="invoice-status" role="status" hidden></p>
+    </section>
+  </main>
+
+  <!-- PRODUCT POPUP: populated from products.js by product-dialog.js. -->
+  <dialog id="productDialog" aria-labelledby="productName"><div class="modal-inner" id="modalContent"></div></dialog>
+  <noscript>Please enable JavaScript to shop WAMAA.</noscript>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+media:
+  input: assets/products
+  output: assets/products
+
+content:
+  - name: products
+    label: Handbags
+    type: file
+    path: data/products.json
+    format: json
+    fields:
+      - name: items
+        label: Bags
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Product ID (unique, lowercase, no spaces, e.g. mini-4)
+            type: string
+            required: true
+          - name: name
+            label: Bag Name
+            type: string
+            required: true
+          - name: image
+            label: Primary Transparent PNG / WebP
+            type: image
+            required: true
+          - name: price
+            label: Regular Price (BDT)
+            type: number
+            required: true
+          - name: offer
+            label: Offer Price (BDT)
+            type: number
+            required: true
+          - name: available
+            label: Available (uncheck to mark Sold Out)
+            type: boolean
+            default: true
+          - name: colors
+            label: Colour Options (leave empty if none)
+            type: string
+            list: true
+          - name: description
+            label: Description
+            type: text
+            required: true
+          - name: features
+            label: Key Features
+            type: string
+            list: true
+          - name: displayScale
+            label: Homepage Rail Scale (default 1)
+            type: number
+            default: 1
+          - name: gallery
+            label: Gallery Photos (4-5 views)
+            type: object
+            list: true
+            fields:
+              - name: src
+                label: Photo
+                type: image
+                required: true
+              - name: view
+                label: View Label (e.g. back view)
+                type: string
+                required: true
