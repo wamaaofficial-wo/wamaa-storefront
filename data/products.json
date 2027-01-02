@@ -244,6 +244,35 @@
           "view": "cream clutch alongside burgundy and pink versions"
         }
       ]
+    },
+    {
+      "id": "ch12",
+      "name": "chita",
+      "image": "assets/products/ch12-main.png",
+      "price": 349,
+      "offer": 200,
+      "colors": [
+        "black",
+        "brown"
+      ],
+      "description": "just demo",
+      "features": [
+        "chita bag",
+        "demo"
+      ],
+      "available": true,
+      "displayScale": 1,
+      "category": "mini bag",
+      "gallery": [
+        {
+          "src": "assets/products/ch12-gallery-1-1798883882655.png",
+          "view": "Black and white Guess handbag cutout"
+        },
+        {
+          "src": "assets/products/ch12-gallery-2-1798883885939.png",
+          "view": "Spot Pattern Guess Handbag on Faux Fur"
+        }
+      ]
     }
   ]
 }
